@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        header { background-color: #FF6EC7; color: white; padding: 20px; text-align: center; }
+        main { flex: 1; }
+        footer { background-color: #333; color: white; text-align: center; padding: 20px; }
+        h2 { font-size: 2em; color: #333; }
+        .contacto { text-align: center; padding: 20px; }
+        input, textarea { margin: 10px 0; padding: 10px; width: 300px; }
+        .btn { background-color: #FF6EC7; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Contacto</h1>
+    </header>
+
+    <main>
+        <section class="contacto">
+            <h2>Envíanos un Mensaje</h2>
+            <form>
+                <input type="text" placeholder="Tu nombre" required>
+                <input type="email" placeholder="Tu correo" required>
+                <textarea placeholder="Escribe tu mensaje" required></textarea>
+                <a href="#" class="btn">Enviar</a>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Tu Tienda en Línea. Todos los derechos reservados.</p>
+        <p>Síguenos en: <a href="#" style="color: #FFD700;">Facebook</a> | <a href="#" style="color: #FFD700;">Instagram</a></p>
+    </footer>
+</body>
+</html>

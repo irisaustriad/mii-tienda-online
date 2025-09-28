@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Productos</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    display:flex;
+    flex-direction:row;
+    font-family:'Roboto', sans-serif;
+    background-image: url('https://i.pinimg.com/736x/d2/a7/ca/d2a7ca4ddcff343485678499da5dd0c3.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Sidebar */
+.sidebar {
+    width:240px;
+    background:#222;
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    height:100vh;
+    position:fixed;
+    padding:20px;
+}
+.sidebar h2 { text-align:center; color:#FFD700; margin-bottom:20px; font-size:22px; }
+.sidebar a { color:white; text-decoration:none; padding:12px; margin:5px 0; border-radius:5px; display:block; transition: background 0.3s; }
+.sidebar a:hover { background:#FF6EC7; }
+.cart { background:#333; padding:10px; border-radius:10px; margin-top:20px; }
+.cart h3 { color:#FFD700; margin-bottom:10px; }
+#music-control { margin-top:15px; padding:10px; background:#FF6EC7; color:white; border:none; border-radius:5px; cursor:pointer; transition: background 0.3s, transform 0.2s; }
+#music-control:hover { background:#ff1ec0; transform:scale(1.05); }
+
+/* Main */
+.main-content { margin-left:240px; flex:1; display:flex; flex-direction:column; }
+header { background:#FF6EC7; color:white; padding:20px; text-align:center; font-size:22px; font-weight:bold; }
+main { flex:1; padding:20px; text-align:center; display:flex; flex-wrap:wrap; justify-content:center; }
+
+/* Tarjetas */
+.producto { width:250px; background:#fff; margin:10px; padding:20px; border-radius:10px; border:1px solid #ddd; transition: transform 0.3s, box-shadow 0.3s; }
+.producto:hover { transform:scale(1.05); box-shadow:0 4px 10px rgba(0,0,0,0.2); }
+.producto img { width:100%; border-radius:8px; margin-bottom:10px; }
+.descripcion { font-size:14px; color:#555; }
+.precio { font-size:18px; font-weight:bold; color:#FF6EC7; }
+.descuento { font-size:14px; color:#28a745; text-decoration: line-through; }
+.valoracion i { color:#FFD700; }
+.btn { margin-top:10px; background:#FF6EC7; color:white; padding:10px; border-radius:5px; border:none; cursor:pointer; transition: transform 0.2s, background 0.3s; }
+.btn:hover { background:#ff1ec0; transform:scale(1.05); }
+
+/* Responsividad */
+@media(max-width:768px){
+    body { flex-direction:column; }
+    .sidebar{ width:100%; height:auto; position:static; }
+    .main-content{ margin-left:0; }
+    .producto{ width:100%; }
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div>
+        <h2>Menú</h2>
+        <a href="index.html">🏠 Inicio</a>
+        <a href="productos.html">🛍️ Productos</a>
+        <a href="carrito.html">🛒 Carrito</a>
+        <div class="cart">
+            <h3>🛒 Mi carrito</h3>
+            <div id="cart-items"></div>
+            <hr>
+            <p>Total: $<span id="cart-total">0</span></p>
+        </div>
+    </div>
+    <div><button id="music-control">🔊 Apagar música</button></div>
+</div>
+
+<div class="main-content">
+    <header><h1>Productos Disponibles</h1></header>
+    <main id="productos-list"></main>
+</div>
+
+<!-- Música -->
+<audio id="background-music" autoplay loop>
+  <source src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lobby%20Time.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+const productos = [
+  { id:1, nombre:"Producto 1", precio:100, descuento:120, img:"https://i.pinimg.com/1200x/8d/22/bb/8d22bb4217a0ec72d0055e9ab659a02a.jpg", desc:"Descripción detallada del producto 1", rating:4.5 },
+  { id:2, nombre:"Producto 2", precio:150, descuento:180, img:"https://i.pinimg.com/736x/77/26/03/7726038a363a7120559b2807ca0e6251.jpg", desc:"Descripción detallada del producto 2", rating:4 },
+  { id:3, nombre:"Producto 3", precio:200, descuento:250, img:"https://i.pinimg.com/736x/b4/59/b7/b459b79c393e163db3d00306f1dff948.jpg", desc:"Descripción detallada del producto 3", rating:5 },
+  { id:4, nombre:"Producto 4", precio:180, descuento:220, img:"https://i.pinimg.com/1200x/dd/50/16/dd50160ffc4d90c9861eddca8262717f.jpg", desc:"Descripción detallada del producto 4", rating:4.8 }
+];
+
+function renderCarrito(){
+    document.getElementById("cart-items").innerHTML="";
+    let total=0;
+    carrito.forEach(i=>{ total+=i.precio; });
+    document.getElementById("cart-total").textContent=total;
+    localStorage.setItem("carrito",JSON.stringify(carrito));
+}
+renderCarrito();
+
+function agregarAlCarrito(id){
+    carrito.push(productos.find(p=>p.id===id));
+    renderCarrito();
+}
+
+const cont = document.getElementById("productos-list");
+productos.forEach(p=>{
+    cont.innerHTML += `
+    <div class="producto">
+        <img src="${p.img}" alt="${p.nombre}">
+        <h3>${p.nombre}</h3>
+        <p class="descripcion">${p.desc}</p>
+        <p class="precio">$${p.precio}</p>
+        <p class="descuento">$${p.descuento}</p>
+        <div class="valoracion">${"★".repeat(Math.floor(p.rating))}${p.rating%1?"☆":""}</div>
+        <button class="btn" onclick="agregarAlCarrito(${p.id})">Añadir al carrito</button>
+    </div>`;
+});
+
+// Música
+const music=document.getElementById("background-music"), btn=document.getElementById("music-control");
+let playing=true;
+btn.addEventListener("click",()=>{
+    if(playing){ music.pause(); btn.textContent="🔈 Encender música"; }
+    else { music.play(); btn.textContent="🔊 Apagar música"; }
+    playing=!playing;
+});
+</script>
+</body>
+</html>
+
+
